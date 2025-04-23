@@ -4,6 +4,7 @@
 }
 @theme {
   --animate-fadeIn: fadeIn 3s;
+  --shadow-food-item: 0px 0px 10px #00000015;
   @keyframes fadeIn {
     0% {
       opacity: 0;

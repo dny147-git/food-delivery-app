@@ -1,12 +1,14 @@
 import React from "react"
 import Banner from "../assets/header_img.png"
 import Button from "../components/Button"
+import Menu from "../components/Menu/Menu.jsx"
+import FoodGrid from "../components/Food/FoodGrid.jsx"
 const Home = () => {
   return (
     <div className="my-4">
       <div className="relative flex flex-column justify-center">
         {" "}
-        <img src={Banner} alt="banner" className="" />
+        <img src={Banner} alt="banner" className="w-[90%]" />
         <div className="absolute top-[200px] left-[200px] w-[50%]">
           <h1 className="text-8xl text-white animate-fadeIn">
             Order your favorite food here
@@ -21,6 +23,11 @@ const Home = () => {
             View Menu
           </Button>
         </div>
+      </div>
+      <div className="mx-[90px]">
+        <Menu />
+        <hr className="my-8 border-1 border-[#ccc]" />
+        <FoodGrid />
       </div>
     </div>
   )
