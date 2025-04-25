@@ -1,6 +1,6 @@
 import React from "react"
 import Banner from "../assets/header_img.png"
-import Button from "../components/Button"
+import Button from "../components/UI/Button.jsx"
 import Menu from "../components/Menu/Menu.jsx"
 import FoodGrid from "../components/Food/FoodGrid.jsx"
 const Home = () => {
@@ -19,7 +19,10 @@ const Home = () => {
             mission is to satisfy your cravings and elevate your dining
             experience, and delicious meal at time.{" "}
           </p>
-          <Button className="px-[30px] py-4 outline-none bg-white text-[#747474] rounded-3xl border-none cursor-pointer transition ">
+          <Button
+            custom
+            className="px-[30px] py-4 outline-none bg-white text-[#747474] rounded-3xl border-none cursor-pointer transition "
+          >
             View Menu
           </Button>
         </div>

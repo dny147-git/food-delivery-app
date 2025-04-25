@@ -1,5 +1,5 @@
 import React from "react"
-import Button from "../../components/Button"
+import Button from "../../components/UI/Button"
 import { HiXMark } from "react-icons/hi2"
 const SignUp = ({ onClose, onSwitchAuth }) => {
   console.log("Sign Up")

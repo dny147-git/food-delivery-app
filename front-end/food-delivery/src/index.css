@@ -4,7 +4,10 @@
 }
 @theme {
   --animate-fadeIn: fadeIn 3s;
+  --animate-slide-down-fade-in: slide-down-fade-in 0.3s ease-out forwards;
   --shadow-food-item: 0px 0px 10px #00000015;
+  --animate-slide-in-from-left: slideInFromLeft 0.5s ease-out;
+  --animate-slide-out-to-right: slideOutToRight 0.5s ease-in;
   @keyframes fadeIn {
     0% {
       opacity: 0;
@@ -13,12 +16,111 @@
       opacity: 1;
     }
   }
+  @keyframes slide-down-fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
-
 @layer utilities {
   .card {
     background-color: white;
     border-radius: 1rem;
     padding: 1.5rem;
   }
+}
+/* Toast custom css */
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToRight {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.toast-slide-in {
+  animation: slideInFromLeft 0.5s ease-out;
+}
+
+.toast-slide-out {
+  animation: slideOutToRight 0.5s ease-in;
+}
+.toast-container {
+  border-radius: 10px;
+  padding: 12px 20px;
+  background-color: #4caf50; /* Màu xanh lá cây cho thông báo thành công */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Bóng đổ nhẹ */
+  max-width: 400px;
+  width: 100%;
+  opacity: 0;
+  animation: slideInFromLeft 0.5s ease-out forwards;
+  border-left: 5px solid #ff9800; /* Viền trái đẹp mắt */
+}
+
+/* Khi toast biến mất */
+.toast-container-exit {
+  animation: slideOutToRight 0.5s ease-in forwards;
+}
+
+/* Toast thông báo lỗi */
+.toast-container.error {
+  background-color: #ff5722; /* Màu đỏ cho thông báo lỗi */
+  border-left: 5px solid #e91e63; /* Viền trái màu hồng */
+}
+
+/* Toast thông báo thành công */
+.toast-container.success {
+  background-color: #4caf50; /* Màu xanh lá */
+  border-left: 5px solid #8bc34a; /* Viền trái màu xanh sáng */
+}
+
+/* Thêm biểu tượng cho toast */
+.toast-icon {
+  font-size: 20px;
+  margin-right: 10px;
+}
+
+/* Thêm hiệu ứng hover vào toast khi người dùng hover vào */
+.toast-container:hover {
+  cursor: pointer;
+  background-color: #388e3c; /* Màu khi hover lên */
+  transition: background-color 0.3s ease;
+}
+
+/* Hiệu ứng cho nút đóng hoặc icon trong toast */
+.toast-close {
+  cursor: pointer;
+  font-size: 18px;
+  color: #fff;
+  margin-left: 10px;
+  transition: color 0.3s;
+}
+
+.toast-close:hover {
+  color: #ffeb3b; /* Chuyển sang vàng khi hover */
+}
+
+/* Toast khi lỗi có icon */
+.toast-error-icon {
+  color: #ffeb3b;
 }

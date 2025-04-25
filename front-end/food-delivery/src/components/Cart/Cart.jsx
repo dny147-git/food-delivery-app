@@ -1,7 +1,17 @@
 import React from "react"
+import CartTable from "./CartTable"
+import CartTotal from "./CartTotal"
+import { useSelector } from "react-redux"
 
 const Cart = () => {
-  return <div>Cart</div>
+  const cart = useSelector((state) => state.cart)
+  console.log(cart.totalQuantity)
+  return (
+    <div className="my-[120px]">
+      <CartTable />
+      {cart.items.length > 0 && <CartTotal cart={cart} />}
+    </div>
+  )
 }
 
 export default Cart
