@@ -30,7 +30,7 @@ const Order = () => {
             placeholder="Email address"
           />
           <Input
-            type="email"
+            type="text"
             className="w-[100%] text-lg text-[#747474] border-1
              border-[#ccc] px-2 py-2 outline-none rounded-sm placeholder:font-medium my-2"
             placeholder="Street"
