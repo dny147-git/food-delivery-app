@@ -1,6 +1,7 @@
 import React from "react"
 import Button from "../../components/UI/Button"
 import { HiXMark } from "react-icons/hi2"
+import Input from "../../components/UI/Input"
 const SignIn = ({ onClose, onSwitchAuth }) => {
   console.log("Sign In")
   return (
@@ -14,18 +15,18 @@ const SignIn = ({ onClose, onSwitchAuth }) => {
           />
         </div>
         <form className="mt-4">
-          <input
+          <Input
             type="email"
             placeholder="Your email"
             className="px-2 py-2 w-full border-1 border-[#ccc] my-3"
           />
-          <input
+          <Input
             type="password"
             placeholder="Your password"
             className="px-2 py-2 w-full border-1 border-[#ccc] my-3"
           />
           <div className="flex space-x-2">
-            <input type="checkbox" className="h-8" />
+            <Input type="checkbox" className="h-8" />
             <p className="text-lg">
               By continuing, I agree to the terms of use & privacy policy
             </p>

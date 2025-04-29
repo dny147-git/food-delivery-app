@@ -1,6 +1,6 @@
 import React from "react"
-import CartTable from "./CartTable"
-import CartTotal from "./CartTotal"
+import CartTable from "../components/Cart/CartTable"
+import CartTotal from "../components/Cart/CartTotal"
 import { useSelector } from "react-redux"
 
 const Cart = () => {
