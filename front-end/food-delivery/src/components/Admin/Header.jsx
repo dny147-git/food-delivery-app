@@ -1,12 +1,16 @@
 import React from "react"
 import logo from "../../assets/logo.png"
 import Avatar from "./Avatar"
+import { Link } from "react-router-dom"
 const Header = () => {
   return (
     <div className="py-4 px-16 flex justify-between border-b ">
       {/* left */}
       <div>
-        <img src={logo} alt="logo" />
+        <Link to={"/"}>
+          {" "}
+          <img src={logo} alt="logo" />
+        </Link>
         <span className="px-2 text-xl py-1 font-medium text-[#747474]">
           Admin Panel
         </span>

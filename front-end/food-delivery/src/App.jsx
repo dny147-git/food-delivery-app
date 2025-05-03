@@ -8,7 +8,7 @@ import MyOrder from "./pages/PlaceOrder/MyOrder"
 import AdminLayout from "./layouts/AdminLayout"
 import ListItem from "./pages/Admin/ListItem"
 import AddItem from "./pages/Admin/AddItem"
-import OrderManagement from "./pages/Admin/OrderManagement"
+import OrderManagement from "./pages/Admin/Order/OrderManagement"
 
 const router = createBrowserRouter([
   {

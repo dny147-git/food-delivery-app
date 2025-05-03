@@ -1,9 +1,36 @@
 import React from "react"
+import { useForm } from "react-hook-form"
+import { yupResolver } from "@hookform/resolvers/yup"
+import * as yup from "yup"
 import Button from "../../components/UI/Button"
 import { HiXMark } from "react-icons/hi2"
 import Input from "../../components/UI/Input"
+
+const schema = yup.object().shape({
+  email: yup
+    .string()
+    .email("Invalid email address")
+    .required("Email is required"),
+  password: yup
+    .string()
+    .min(6, "Password must be at least 6 characters")
+    .required("Password is required"),
+  agree: yup.boolean().oneOf([true], "You must agree to the terms").required(),
+})
+
 const SignIn = ({ onClose, onSwitchAuth }) => {
-  console.log("Sign In")
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: yupResolver(schema),
+  })
+
+  const onSubmit = (data) => {
+    console.log(data)
+  }
+
   return (
     <div className="w-[30rem] bg-white">
       <div className="h-full px-8 py-3">
@@ -14,27 +41,49 @@ const SignIn = ({ onClose, onSwitchAuth }) => {
             onClick={() => onClose()}
           />
         </div>
-        <form className="mt-4">
+        <form onSubmit={handleSubmit(onSubmit)} className="mt-4">
           <Input
             type="email"
             placeholder="Your email"
+            {...register("email")}
             className="px-2 py-2 w-full border-1 border-[#ccc] my-3"
           />
+
+          {errors.email && (
+            <p className="text-red-500 text-sm">{errors.email.message}</p>
+          )}
+
           <Input
             type="password"
             placeholder="Your password"
+            {...register("password")}
             className="px-2 py-2 w-full border-1 border-[#ccc] my-3"
           />
+
+          {errors.password && (
+            <p className="text-red-500 text-sm">{errors.password.message}</p>
+          )}
+
+          {/* Checkbox */}
           <div className="flex space-x-2">
-            <Input type="checkbox" className="h-8" />
+            <Input type="checkbox" className="h-8" {...register("agree")} />
             <p className="text-lg">
               By continuing, I agree to the terms of use & privacy policy
             </p>
           </div>
-          <Button className="text-white mt-4 w-full rounded-sm text-lg cursor-pointer">
+
+          {errors.agree && (
+            <p className="text-red-500 text-sm">{errors.agree.message}</p>
+          )}
+
+          <Button
+            type="submit"
+            className="text-white mt-4 w-full rounded-sm text-lg cursor-pointer"
+          >
             Create account
           </Button>
         </form>
+
         <p className="mt-8 text-[#747474]">
           Create a new account?{" "}
           <span
