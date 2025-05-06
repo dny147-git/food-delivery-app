@@ -27,21 +27,50 @@ const addFood = async (req, res) => {
 const listFood = async (req, res) => {
   try {
     const foods = await foodModel.find({})
-    res.json({ success: true, data: foods })
+    res.status(200).json({
+      success: true,
+      data: foods,
+    })
   } catch (error) {
-    console.log(error)
-    res.json({ success: false, message: "Error" })
+    console.error("List Food Error:", error)
+    res.status(500).json({
+      success: false,
+      message: "Failed to fetch food list",
+    })
   }
 }
 const removeFood = async (req, res) => {
+  const { id } = req.body
+
   try {
-    const food = await foodModel.findById(req.body.id)
-    fs.unlink(`uploads/${food.image}`, () => {})
-    await foodModel.findByIdAndDelete(req.body.id)
-    res.json({ success: true, message: "Food Removed" })
+    const food = await foodModel.findById(id)
+
+    if (!food) {
+      return res.status(404).json({
+        success: false,
+        message: "Food not found",
+      })
+    }
+
+    // Xóa file ảnh (nếu có)
+    if (food.image) {
+      fs.unlink(`uploads/${food.image}`, (err) => {
+        if (err) console.warn("Image deletion failed:", err.message)
+      })
+    }
+
+    await foodModel.findByIdAndDelete(id)
+
+    res.status(200).json({
+      success: true,
+      message: "Food removed successfully",
+    })
   } catch (error) {
-    console.log(error)
-    res.json({ success: false, message: "Error" })
+    console.error("Remove Food Error:", error)
+    res.status(500).json({
+      success: false,
+      message: "Failed to remove food",
+    })
   }
 }
 export { addFood, listFood, removeFood }
