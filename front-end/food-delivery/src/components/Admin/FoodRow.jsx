@@ -1,9 +1,9 @@
-import React from "react"
-import Button from "../UI/Button"
+import useFood from "../../hooks/useFood";
+import Button from "../UI/Button";
 
-const FoodRow = ({ image, name, category, price }) => {
+const FoodRow = ({ id, image, name, category, price, onRemoveFood }) => {
   return (
-    <tr>
+    <tr key={id}>
       <td className="px-6 py-4">
         <img
           src={image}
@@ -24,12 +24,13 @@ const FoodRow = ({ image, name, category, price }) => {
         <Button
           custom
           className="text-white bg-red-500 hover:bg-red-600 px-4 py-1 rounded text-sm ml-2 transition-colors duration-200 ease-in-out cursor-pointer"
+          onClick={() => onRemoveFood(id)}
         >
           Delete
         </Button>
       </td>
     </tr>
-  )
-}
+  );
+};
 
-export default FoodRow
+export default FoodRow;

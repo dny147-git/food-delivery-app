@@ -1,27 +1,29 @@
-import React, { useState } from "react"
-import logo from "../assets/logo.png"
-import { CiSearch, CiShoppingCart } from "react-icons/ci"
-import Button from "./UI/Button"
-import { Link } from "react-router-dom"
-import Modal from "./UI/Modal/Modal"
-import SignUp from "../pages/Auth/SignUp"
-import SignIn from "../pages/Auth/SignIn"
-import { useSelector } from "react-redux"
+import { useState } from "react";
+import { CiSearch, CiShoppingCart } from "react-icons/ci";
+import { useSelector } from "react-redux";
+import { Link } from "react-router-dom";
+import logo from "../assets/logo.png";
+import SignIn from "../pages/Auth/SignIn";
+import SignUp from "../pages/Auth/SignUp";
+import Avatar from "./UI/Avatar";
+import Button from "./UI/Button";
+import Modal from "./UI/Modal/Modal";
+import { useAuth } from "../hooks/useAuth";
 
 const CATEGORIES = [
   { id: "c1", title: "Home" },
   { id: "c2", title: "Menu" },
   { id: "c3", title: "Mobile App" },
   { id: "c4", title: "Contact Us" },
-]
+];
 const Header = () => {
-  const [active, setActive] = useState("c1")
-  const [modalIsOpen, setModalIsOpen] = useState(false)
-  const [currentState, setCurrentState] = useState("login")
-  const handleOpenModal = () => setModalIsOpen(true)
-  const handleCloseModal = () => setModalIsOpen(false)
-  const totalQuantity = useSelector((state) => state.cart.totalQuantity)
-
+  const [active, setActive] = useState("c1");
+  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [currentState, setCurrentState] = useState("login");
+  const handleOpenModal = () => setModalIsOpen(true);
+  const handleCloseModal = () => setModalIsOpen(false);
+  const totalQuantity = useSelector((state) => state.cart.totalQuantity);
+  const { isAuthenticated, user } = useAuth();
   return (
     <header className="px-2 py-3 flex justify-around items-center">
       {/* logo */}
@@ -40,7 +42,7 @@ const Header = () => {
             >
               {category.title}
             </li>
-          )
+          );
         })}
       </ul>
       {/* icon + button */}
@@ -55,19 +57,35 @@ const Header = () => {
             </span>
           )}
         </Link>
-        <Button textOnly onClick={() => handleOpenModal()}>
-          Sign In
-        </Button>
-        <Modal open={modalIsOpen} onClose={handleCloseModal}>
-          {currentState === "login" ? (
-            <SignIn onClose={handleCloseModal} onSwitchAuth={setCurrentState} />
-          ) : (
-            <SignUp onClose={handleCloseModal} onSwitchAuth={setCurrentState} />
-          )}
-        </Modal>
+        {isAuthenticated ? (
+          <div className="flex items-center gap-2">
+            {" "}
+            <Avatar name={user?.name} />
+          </div>
+        ) : (
+          <>
+            {" "}
+            <Button textOnly onClick={() => handleOpenModal()}>
+              Sign In
+            </Button>
+            <Modal open={modalIsOpen} onClose={handleCloseModal}>
+              {currentState === "login" ? (
+                <SignIn
+                  onClose={handleCloseModal}
+                  onSwitchAuth={setCurrentState}
+                />
+              ) : (
+                <SignUp
+                  onClose={handleCloseModal}
+                  onSwitchAuth={setCurrentState}
+                />
+              )}
+            </Modal>
+          </>
+        )}
       </div>
     </header>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

@@ -1,14 +1,14 @@
-import { createBrowserRouter, RouterProvider } from "react-router-dom"
-import "./App.css"
-import RootLayout from "./layouts/RootLayout"
-import Home from "./pages/Home"
-import Cart from "./pages/Cart"
-import Order from "./pages/PlaceOrder/Order"
-import MyOrder from "./pages/PlaceOrder/MyOrder"
-import AdminLayout from "./layouts/AdminLayout"
-import ListItem from "./pages/Admin/ListItem"
-import AddItem from "./pages/Admin/AddItem"
-import OrderManagement from "./pages/Admin/Order/OrderManagement"
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import "./App.css";
+import AdminLayout from "./layouts/AdminLayout";
+import RootLayout from "./layouts/RootLayout";
+import AddItem from "./pages/Admin/AddItem";
+import ListItem from "./pages/Admin/ListItem";
+import OrderManagement from "./pages/Admin/Order/OrderManagement";
+import Cart from "./pages/Cart";
+import Home from "./pages/Home";
+import MyOrder from "./pages/PlaceOrder/MyOrder";
+import Order from "./pages/PlaceOrder/Order";
 
 const router = createBrowserRouter([
   {
@@ -30,9 +30,10 @@ const router = createBrowserRouter([
       { path: "orders", element: <OrderManagement /> },
     ],
   },
-])
+]);
+
 function App() {
-  return <RouterProvider router={router} />
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;

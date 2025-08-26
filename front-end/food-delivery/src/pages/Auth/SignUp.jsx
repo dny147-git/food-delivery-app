@@ -1,35 +1,48 @@
-import React from "react"
-import { useForm } from "react-hook-form"
-import { yupResolver } from "@hookform/resolvers/yup"
-import * as yup from "yup"
-import Button from "../../components/UI/Button"
-import { HiXMark } from "react-icons/hi2"
-import Input from "../../components/UI/Input"
+import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
+import { HiXMark } from "react-icons/hi2";
+import { toast } from "react-toastify";
+import * as yup from "yup";
+import Button from "../../components/UI/Button";
+import Input from "../../components/UI/Input";
+import { useAuth } from "../../hooks/useAuth";
+import { registerUserThunk } from "../../store/auth-slice";
+
 const schema = yup.object().shape({
   name: yup.string().required("Name is required"),
   email: yup
     .string()
     .email("Invalid email address")
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+      "Email format is not valid"
+    )
     .required("Email is required"),
   password: yup
     .string()
     .min(6, "Password must be at least 6 characters")
     .required("Password is required"),
   agree: yup.boolean().oneOf([true], "You must agree to the terms").required(),
-})
+});
 
 const SignUp = ({ onClose, onSwitchAuth }) => {
+  const { registerUser, loading, authError } = useAuth();
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({
     resolver: yupResolver(schema),
-  })
-
-  const onSubmit = (data) => {
-    console.log(data)
-  }
+  });
+  const onSubmit = async (data) => {
+    const res = registerUser(data);
+    if (registerUserThunk.fulfilled.match(res)) {
+      onClose();
+      toast.success("Registration successful! Please log in.");
+    } else {
+      console.log("❌ Fail");
+    }
+  };
 
   return (
     <div className="w-[30rem] bg-white">
@@ -86,11 +99,13 @@ const SignUp = ({ onClose, onSwitchAuth }) => {
             <p className="text-red-500 text-sm">{errors.agree.message}</p>
           )}
 
+          {authError && <p className="text-red-500 text-lg">{authError}</p>}
           <Button
             type="submit"
             className="text-white mt-4 w-full rounded-sm text-lg"
+            disabled={loading}
           >
-            Create account
+            {loading ? "Loading..." : "Create account"}
           </Button>
         </form>
 
@@ -105,7 +120,7 @@ const SignUp = ({ onClose, onSwitchAuth }) => {
         </p>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SignUp
+export default SignUp;

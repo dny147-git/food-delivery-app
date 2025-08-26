@@ -1,36 +1,59 @@
-import React, { useState } from "react"
-import Button from "../../components/UI/Button"
+import { useState } from "react";
+import { toast } from "react-toastify";
+import Button from "../../components/UI/Button";
+import useFood from "../../hooks/useFood";
 
 const AddItem = () => {
   const [formData, setFormData] = useState({
     image: null,
     name: "",
     description: "",
-    category: "",
+    category: "salad",
     price: "",
-  })
+  });
   const [previewUrl, setPreviewUrl] = useState(
     "https://static.vecteezy.com/system/resources/previews/004/640/699/non_2x/circle-upload-icon-button-isolated-on-white-background-vector.jpg"
-  )
+  );
+  const { addFood } = useFood();
   const handleChange = (e) => {
-    const { name, value, files } = e.target
+    const { name, value, files } = e.target;
 
     if (name === "image") {
-      const file = files[0]
+      const file = files[0];
       if (file) {
-        setFormData({ ...formData, image: file })
-        setPreviewUrl(URL.createObjectURL(file))
+        setFormData({ ...formData, image: file });
+        setPreviewUrl(URL.createObjectURL(file));
       }
     } else {
-      setFormData({ ...formData, [name]: value })
+      setFormData({ ...formData, [name]: value });
     }
-  }
-
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    console.log("Form data submitted:", formData)
-    // TODO: Gửi formData lên server tại đây (ví dụ: qua FormData API nếu có ảnh)
-  }
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const data = new FormData();
+    data.append("image", formData.image);
+    data.append("name", formData.name);
+    data.append("description", formData.description);
+    data.append("category", formData.category);
+    data.append("price", formData.price);
+    try {
+      await addFood(data).unwrap(); // unwrap sẽ throw nếu thất bại
+      setFormData({
+        image: null,
+        name: "",
+        description: "",
+        category: "salad",
+        price: "",
+      });
+      setPreviewUrl(
+        "https://static.vecteezy.com/system/resources/previews/004/640/699/non_2x/circle-upload-icon-button-isolated-on-white-background-vector.jpg"
+      );
+      toast.success("Success", { autoClose: 2000 });
+    } catch (err) {
+      toast.error("Failed to add food", { autoClose: 2000 });
+      console.error("Error uploading food:", err);
+    }
+  };
 
   return (
     <form
@@ -134,7 +157,7 @@ const AddItem = () => {
         Add Item
       </Button>
     </form>
-  )
-}
+  );
+};
 
-export default AddItem
+export default AddItem;
