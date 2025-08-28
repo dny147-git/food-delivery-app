@@ -110,4 +110,16 @@ const registerUser = async (req, res) => {
     })
   }
 }
-export { loginUser, registerUser }
+const getUserProfile = async (req, res) => {
+  try {
+    const user = await userModel.findById(req.user.id).select("-password")
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" })
+    }
+    res.json({ success: true, data: user })
+  } catch (error) {
+    console.error("Get profile error:", error)
+    res.status(500).json({ success: false, message: "Internal server error" })
+  }
+}
+export { loginUser, registerUser, getUserProfile }

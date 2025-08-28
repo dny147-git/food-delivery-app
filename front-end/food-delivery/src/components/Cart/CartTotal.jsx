@@ -8,6 +8,7 @@ const CartTotal = ({
   cart,
   buttonText = "Proceed to checkout",
   showPromoCode = true,
+  onSubmit,
 }) => {
   const totalAmount = cart.items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -37,7 +38,9 @@ const CartTotal = ({
             <span className="text-lg text-[#747474] font-bold">Total</span>
             <p className="text-lg text-[#747474]">${totalAmount + 5}</p>
           </div>
-          <ButtonLink to="/order">{buttonText}</ButtonLink>
+          <ButtonLink onClick={onSubmit} to="/order">
+            {buttonText}
+          </ButtonLink>
         </div>
         {/* right */}
         {showPromoCode && <PromoCodeForm />}
