@@ -1,7 +1,9 @@
 import orderModel from "../models/orderModel.js"
 import userModel from "../models/userModel.js"
 import Stripe from "stripe"
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+const stripe = new Stripe(
+  "sk_test_51S0aLcBMyQVyfKVuQLPkKfyFiUYS61gUZB1KR5zcnhcxZoDkHk2l9cqlsFHL48z6XQO383Bg3lh0EkKIQ6KBNpgo00JBznWvse"
+)
 const placeOrder = async (req, res) => {
   const frontend_url = "http://localhost:5173"
   try {
